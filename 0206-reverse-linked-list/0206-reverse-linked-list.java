@@ -14,7 +14,6 @@ class Solution {
         ListNode curr = head;
         ListNode prev = null;
 
-
         while(curr != null){
             ListNode nextNode = curr.next;
             curr.next = prev;
