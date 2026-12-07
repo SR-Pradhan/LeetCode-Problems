@@ -2,7 +2,7 @@ class StockSpanner {
     ArrayList<Integer> ans;
 
     public StockSpanner() {
-        ans = new ArrayList<>();
+        ans  = new ArrayList<>();
         
     }
     
@@ -11,13 +11,11 @@ class StockSpanner {
         int span = 1;
 
         for(int i = ans.size() - 2; i >= 0; i--){
-            if(ans.get(i) <= price){
-                span++;
-            }else{
-                break;
-            }
+            if(ans.get(i) <= price) span++;
+            else break;
         }
-        return span;
+
+        return span; 
     }
 }
 
