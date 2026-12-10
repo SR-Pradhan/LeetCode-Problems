@@ -1,5 +1,6 @@
 class Solution {
     public void swap(int[] nums, int left, int right){
+
         while(left <= right){
             int temp = nums[left];
             nums[left] = nums[right];
@@ -10,9 +11,10 @@ class Solution {
         }
     }
     public void nextPermutation(int[] nums) {
-        int n = nums.length;
-        int pivort = - 1;
+        int pivort = -1;
         int swap = 0;
+        int n = nums.length;
+
 
         for(int i = n - 1; i > 0; i--){
             if(nums[i] > nums[i - 1]){
@@ -25,18 +27,18 @@ class Solution {
             swap(nums, 0, n - 1);
             return;
         }
-        
-        for(int j = n - 1; j >= pivort; j--){
-            if(nums[j] > nums[pivort]){
+
+        for(int j = n - 1; j >= pivort ; j--){
+            if(nums[pivort] < nums[j]){
                 swap = j;
                 break;
             }
         }
 
-        int temp = nums[swap];
-        nums[swap] = nums[pivort];
-        nums[pivort] = temp;
+        int temp = nums[pivort];
+        nums[pivort] = nums[swap];
+        nums[swap] = temp;
 
-        swap(nums, pivort + 1, n - 1);
+        swap(nums, pivort + 1, n - 1);  
     }
 }
