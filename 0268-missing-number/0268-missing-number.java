@@ -3,13 +3,11 @@ class Solution {
         HashSet<Integer> set = new HashSet<>();
         int n = nums.length;
 
-        for(int i = 0; i < n; i++){
-            set.add(nums[i]);
-        }
+        int sum = n * (n + 1) / 2;
 
-        for(int i = 0; i <= n; i++){
-            if(!set.contains(i)) return i;
+        for(int i = 0; i < n; i++){
+            sum -= nums[i];
         }
-        return -1;
+       return sum;
     }
 }
