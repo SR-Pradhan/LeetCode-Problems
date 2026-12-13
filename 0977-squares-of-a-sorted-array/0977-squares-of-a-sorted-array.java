@@ -2,10 +2,17 @@ class Solution {
     public int[] sortedSquares(int[] nums) {
         int n = nums.length;
 
+        int[] ans = new int[n];
+        int sqr = 1;
+
         for(int i = 0; i < n; i++){
-            nums[i] = nums[i] * nums[i];
+            sqr = nums[i] * nums[i];
+
+            ans[i] = sqr;
+            sqr = 1;
         }
-        Arrays.sort(nums);
-        return nums;
+
+        Arrays.sort(ans);
+        return ans;
     }
 }
