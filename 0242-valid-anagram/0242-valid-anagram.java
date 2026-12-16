@@ -1,31 +1,23 @@
 class Solution {
-
     public boolean isAnagram(String s, String t) {
 
-        // Anagrams must have the same length
-        if (s.length() != t.length()) {
-            return false;
+        int m = s.length();
+        int n = t.length();
+
+        if( m!= n) return false;
+
+        HashMap<Character, Integer> map1 = new HashMap<>();
+        HashMap<Character, Integer> map2 = new HashMap<>();
+
+
+        for(char ch : s.toCharArray()){
+            map1.put(ch, map1.getOrDefault(ch, 0)+1);
         }
 
-        int[] freq = new int[26];
-
-        // Count the frequency of each character in s
-        for (int i = 0; i < s.length(); i++) {
-            freq[s.charAt(i) - 'a']++;
+        for(char ch : t.toCharArray()){
+            map2.put(ch, map2.getOrDefault(ch, 0)+1);
         }
 
-        // Decrease the frequency for each character in t
-        for (int i = 0; i < t.length(); i++) {
-            freq[t.charAt(i) - 'a']--;
-        }
-
-        // If any frequency is not zero, the strings are not anagrams
-        for (int i = 0; i < freq.length; i++) {
-            if (freq[i] != 0) {
-                return false;
-            }
-        }
-
-        return true;
+        return map1.equals(map2);   
     }
 }
